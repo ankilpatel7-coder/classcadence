@@ -95,20 +95,19 @@ export default async function MakeupsPage({
     )
     .orderBy(desc(sessions.scheduledStartUtc));
 
-  if (attendanceRows.length === 0) {
-    return <EmptyState />;
-  }
-
   const attendanceIds = attendanceRows.map((a) => a.attendanceId);
 
-  const offersArr = await db
-    .select({
-      absentAttendanceId: makeupOffers.absentAttendanceId,
-      state: makeupOffers.state,
-      expiresAt: makeupOffers.expiresAt,
-    })
-    .from(makeupOffers)
-    .where(inArray(makeupOffers.absentAttendanceId, attendanceIds));
+  const offersArr =
+    attendanceIds.length > 0
+      ? await db
+          .select({
+            absentAttendanceId: makeupOffers.absentAttendanceId,
+            state: makeupOffers.state,
+            expiresAt: makeupOffers.expiresAt,
+          })
+          .from(makeupOffers)
+          .where(inArray(makeupOffers.absentAttendanceId, attendanceIds))
+      : [];
 
   const offerMap = new Map(
     offersArr.map((o) => [
@@ -222,82 +221,94 @@ export default async function MakeupsPage({
         </div>
       ) : null}
 
-      <Section
-        title="Needs a make-up"
-        emptyLabel="No outstanding absences to offer make-ups for."
-        rows={needsOffer}
-        renderActions={(r) => (
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <OfferMakeupButton attendanceId={r.attendanceId} />
-            <form action={waiveMakeupAction}>
-              <input type="hidden" name="attendance_id" value={r.attendanceId} />
-              <input type="hidden" name="return_to" value="makeups" />
-              <button
-                type="submit"
-                title={`Record that ${r.studentName} is not being offered a make-up`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-danger/30 hover:bg-danger/5 hover:text-danger"
-              >
-                <Ban className="h-3.5 w-3.5" />
-                Don&apos;t offer
-              </button>
-            </form>
-          </div>
-        )}
-      />
+      {attendanceRows.length === 0 ? (
+        <div className="rounded-lg border border-dashed border-line bg-surface px-6 py-12 text-center">
+          <Sparkles className="mx-auto h-6 w-6 text-muted" />
+          <p className="mt-3 text-sm text-muted">No absences in the past 30 days.</p>
+          <p className="mt-1 text-sm text-muted">
+            Once a student is marked absent on Today, they&apos;ll show up here.
+          </p>
+        </div>
+      ) : (
+        <>
+          <Section
+            title="Needs a make-up"
+            emptyLabel="No outstanding absences to offer make-ups for."
+            rows={needsOffer}
+            renderActions={(r) => (
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <OfferMakeupButton attendanceId={r.attendanceId} />
+                <form action={waiveMakeupAction}>
+                  <input type="hidden" name="attendance_id" value={r.attendanceId} />
+                  <input type="hidden" name="return_to" value="makeups" />
+                  <button
+                    type="submit"
+                    title={`Record that ${r.studentName} is not being offered a make-up`}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-danger/30 hover:bg-danger/5 hover:text-danger"
+                  >
+                    <Ban className="h-3.5 w-3.5" />
+                    Don&apos;t offer
+                  </button>
+                </form>
+              </div>
+            )}
+          />
 
-      <Section
-        title="Not offered"
-        emptyLabel="No absences have been marked as not getting a make-up."
-        rows={notOffered}
-        renderActions={(r) => (
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <span
-              className="rounded-full bg-line px-2 py-0.5 text-[11px] font-medium text-muted"
-              title={r.waivedReason ?? undefined}
-            >
-              No make-up
-              {r.waivedAt
-                ? ` · ${new Date(r.waivedAt).toLocaleDateString()}`
-                : ""}
-            </span>
-            <form action={unwaiveMakeupAction}>
-              <input type="hidden" name="attendance_id" value={r.attendanceId} />
-              <input type="hidden" name="return_to" value="makeups" />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-primary/30 hover:text-primary"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Undo
-              </button>
-            </form>
-          </div>
-        )}
-      />
+          <Section
+            title="Not offered"
+            emptyLabel="No absences have been marked as not getting a make-up."
+            rows={notOffered}
+            renderActions={(r) => (
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <span
+                  className="rounded-full bg-line px-2 py-0.5 text-[11px] font-medium text-muted"
+                  title={r.waivedReason ?? undefined}
+                >
+                  No make-up
+                  {r.waivedAt
+                    ? ` · ${new Date(r.waivedAt).toLocaleDateString()}`
+                    : ""}
+                </span>
+                <form action={unwaiveMakeupAction}>
+                  <input type="hidden" name="attendance_id" value={r.attendanceId} />
+                  <input type="hidden" name="return_to" value="makeups" />
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-primary/30 hover:text-primary"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Undo
+                  </button>
+                </form>
+              </div>
+            )}
+          />
 
-      <Section
-        title="Pending response"
-        emptyLabel="No make-up offers waiting on a parent response."
-        rows={pending}
-        renderActions={(r) =>
-          r.offer ? (
-            <span className="rounded-full bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning">
-              Sent · expires {new Date(r.offer.expiresAt).toLocaleDateString()}
-            </span>
-          ) : null
-        }
-      />
+          <Section
+            title="Pending response"
+            emptyLabel="No make-up offers waiting on a parent response."
+            rows={pending}
+            renderActions={(r) =>
+              r.offer ? (
+                <span className="rounded-full bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning">
+                  Sent · expires {new Date(r.offer.expiresAt).toLocaleDateString()}
+                </span>
+              ) : null
+            }
+          />
 
-      <Section
-        title="Completed"
-        emptyLabel="No accepted or made-up classes yet."
-        rows={completed}
-        renderActions={(r) => (
-          <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-medium text-success">
-            {r.status === "made_up" ? "Made up" : "Accepted"}
-          </span>
-        )}
-      />
+          <Section
+            title="Completed"
+            emptyLabel="No accepted or made-up classes yet."
+            rows={completed}
+            renderActions={(r) => (
+              <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-medium text-success">
+                {r.status === "made_up" ? "Made up" : "Accepted"}
+              </span>
+            )}
+          />
+        </>
+      )}
     </div>
   );
 }
@@ -362,25 +373,5 @@ function Section({
         </ul>
       )}
     </section>
-  );
-}
-
-function EmptyState() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-ink">Make-ups</h1>
-        <p className="mt-1 text-sm text-muted">
-          Offer a make-up class to students who were absent. Past 30 days.
-        </p>
-      </div>
-      <div className="rounded-lg border border-dashed border-line bg-surface px-6 py-12 text-center">
-        <Sparkles className="mx-auto h-6 w-6 text-muted" />
-        <p className="mt-3 text-sm text-muted">No absences in the past 30 days.</p>
-        <p className="mt-1 text-sm text-muted">
-          Once a student is marked absent on Today, they&apos;ll show up here.
-        </p>
-      </div>
-    </div>
   );
 }
