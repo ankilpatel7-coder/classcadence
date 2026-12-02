@@ -15,9 +15,11 @@ import {
   todayInTimezone,
 } from "@/lib/time";
 import { loadSessionsInWindow } from "./load-sessions";
+import { materializeTenantSessions } from "./actions";
 import { ManualCheckIn } from "./ManualCheckIn";
 import { TodayList } from "./TodayList";
 import type { TodayRow } from "./types";
+import { SELF_HEAL_HORIZON_DAYS } from "@/lib/scheduling";
 
 export const metadata = { title: "Today — ClassCadence" };
 export const dynamic = "force-dynamic";
@@ -58,6 +60,13 @@ export default async function TodayPage({
   // App-level tenant isolation: the owner db connection bypasses RLS, so scope
   // every query by the caller's tenantId.
   const tenantId = user.tenantId!;
+
+  // Self-heal: if the nightly materialize-daily cron missed a run, this
+  // backfills today's (and tomorrow's) sessions/attendance for this tenant
+  // before we query them, so the roster is never silently incomplete.
+  await materializeTenantSessions(tenantId, SELF_HEAL_HORIZON_DAYS).catch((err) =>
+    console.error("[today] self-heal materialize failed:", err)
+  );
 
   const locations = await db
     .select({

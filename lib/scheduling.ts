@@ -7,6 +7,11 @@
 // 35 days keeps a full 4 weeks visible with a week of slack.
 export const MATERIALIZE_HORIZON_DAYS = 35;
 
+// Short horizon used by the Today page to self-heal if the nightly
+// materialize-daily cron missed a run — cheap enough to run on every page
+// load, scoped to just the viewing tenant's slots.
+export const SELF_HEAL_HORIZON_DAYS = 2;
+
 // How far ahead the make-up picker lists candidate sessions. Capped by the
 // materialization horizon above — asking for more just returns nothing extra.
 export const MAKEUP_PICKER_HORIZON_DAYS = 28;

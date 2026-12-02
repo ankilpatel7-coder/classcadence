@@ -199,6 +199,28 @@ export async function materializeSessions(
   return { sessionsInserted, attendanceInserted, error: null };
 }
 
+// Self-heal for the Today page: materializes just this tenant's active slots
+// a short horizon ahead, so a missed nightly cron run doesn't blank out
+// today's roster. Scoped by tenant (unlike the full materializeSessions
+// sweep) so it's cheap enough to call on every page load.
+export async function materializeTenantSessions(tenantId: string, days: number) {
+  const slots = await db
+    .select({ id: timeSlots.id })
+    .from(timeSlots)
+    .innerJoin(classrooms, eq(classrooms.id, timeSlots.classroomId))
+    .innerJoin(locations, eq(locations.id, classrooms.locationId))
+    .where(
+      and(
+        eq(locations.tenantId, tenantId),
+        eq(timeSlots.status, "active"),
+        eq(classrooms.status, "active"),
+        eq(locations.status, "active")
+      )
+    );
+  if (slots.length === 0) return { sessionsInserted: 0, attendanceInserted: 0, error: null };
+  return materializeSessions(days, slots.map((s) => s.id));
+}
+
 // ============ Check-in / Check-out ============
 // Per-row attendance updates moved to /api/attendance (a REST route). They
 // were previously a server action, but server actions are serialized per
