@@ -339,6 +339,10 @@ export const students = pgTable(
     notificationPrefsJson: jsonb("notification_prefs_json")
       .notNull()
       .default(sql`'{"email":true,"whatsapp":true}'::jsonb`),
+    // Added in 0002. How many subjects this student is signed up for at
+    // once — most students take 1, some take 2 in the same visit. Scales
+    // their session timer: see sessionLengthMs in app/tenant/today/types.ts.
+    subjectCount: integer("subject_count").notNull().default(1),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(now),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().default(now),
   },
@@ -350,6 +354,10 @@ export const students = pgTable(
     householdIdx: index("students_household_idx").on(t.householdId),
     lifecycleIdx: index("students_lifecycle_idx").on(t.tenantId, t.lifecycleStatus),
     primaryEmailIdx: index("students_primary_email_idx").on(t.primaryEmail),
+    subjectCountCheck: check(
+      "students_subject_count_check",
+      sql`${t.subjectCount} >= 1 and ${t.subjectCount} <= 2`
+    ),
   })
 );
 

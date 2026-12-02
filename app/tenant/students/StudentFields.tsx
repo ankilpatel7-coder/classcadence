@@ -9,6 +9,7 @@ export type StudentDefaults = {
   last_name?: string;
   dob?: string | null;
   grade_level?: string | null;
+  subject_count?: number;
   lifecycle_status?: string;
   internal_notes?: string | null;
   location_id?: string;
@@ -77,6 +78,19 @@ export function StudentFields({
               defaultValue={defaults.grade_level ?? ""}
               className="form-input"
             />
+          </Field>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <Field id="subject_count" label="Subjects" required error={fieldErrors.subject_count}>
+            <select
+              id="subject_count" name="subject_count" required
+              defaultValue={String(defaults.subject_count ?? 1)}
+              className="form-input"
+            >
+              <option value="1">1 subject (30 min)</option>
+              <option value="2">2 subjects (60 min)</option>
+            </select>
           </Field>
         </div>
 

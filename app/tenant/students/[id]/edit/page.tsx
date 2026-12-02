@@ -29,6 +29,7 @@ type StudentRow = {
   last_name: string;
   dob: string | null;
   grade_level: string | null;
+  subject_count: number;
   lifecycle_status: string;
   internal_notes: string | null;
   primary_parent_name: string | null;
@@ -59,6 +60,7 @@ export default async function EditStudentPage({
       last_name: students.lastName,
       dob: students.dob,
       grade_level: students.gradeLevel,
+      subject_count: students.subjectCount,
       lifecycle_status: students.lifecycleStatus,
       internal_notes: students.internalNotes,
       primary_parent_name: students.primaryParentName,
@@ -305,6 +307,7 @@ export default async function EditStudentPage({
             last_name: s.last_name,
             dob: s.dob,
             grade_level: s.grade_level,
+            subject_count: s.subject_count,
             lifecycle_status: s.lifecycle_status,
             internal_notes: s.internal_notes,
             primary_parent_name: s.primary_parent_name ?? undefined,

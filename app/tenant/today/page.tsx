@@ -31,7 +31,12 @@ type AttendanceRow = {
   check_out_at: string | null;
   is_makeup: boolean;
   is_manual: boolean;
-  students: { id: string; first_name: string; last_name: string };
+  students: {
+    id: string;
+    first_name: string;
+    last_name: string;
+    subject_count: number;
+  };
   lesson_notes: { body: string; visibility: string; created_at: string }[] | null;
 };
 
@@ -143,17 +148,31 @@ export default async function TodayPage({
   const rows: TodayRow[] = sessionRows
     .flatMap((s) => {
       const tz = s.time_slots.classrooms.locations.iana_timezone ?? primaryTz;
-      return (s.attendance_records ?? []).map<TodayRow>((r) => ({
+      const slotMs =
+        new Date(s.scheduled_end_utc).getTime() -
+        new Date(s.scheduled_start_utc).getTime();
+      return (s.attendance_records ?? []).map<TodayRow>((r) => {
+        // A 2-subject student runs two back-to-back slots; show the label
+        // they'll actually be picked up at, not just the booked slot's end.
+        const dueUtc =
+          r.students.subject_count > 1
+            ? new Date(
+                new Date(s.scheduled_start_utc).getTime() +
+                  slotMs * r.students.subject_count
+              ).toISOString()
+            : s.scheduled_end_utc;
+        return {
         attendanceId: r.id,
         sessionId: s.id,
         startUtc: s.scheduled_start_utc,
         endUtc: s.scheduled_end_utc,
         startLocal: formatTimeInTimezone(s.scheduled_start_utc, tz),
-        endLocal: formatTimeInTimezone(s.scheduled_end_utc, tz),
+        endLocal: formatTimeInTimezone(dueUtc, tz),
         classroomName: s.time_slots.classrooms.name,
         classroomColor: s.time_slots.classrooms.color,
         firstName: r.students.first_name,
         lastName: r.students.last_name,
+        subjectCount: r.students.subject_count,
         status: r.status,
         checkInAt: r.check_in_at,
         checkOutAt: r.check_out_at,
@@ -164,7 +183,8 @@ export default async function TodayPage({
           visibility: n.visibility,
           createdAt: n.created_at,
         })),
-      }));
+        };
+      });
     })
     .sort((a, b) => {
       if (a.startUtc !== b.startUtc) return a.startUtc.localeCompare(b.startUtc);

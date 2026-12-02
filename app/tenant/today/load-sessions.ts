@@ -17,7 +17,12 @@ export type LoadedAttendance = {
   check_out_at: string | null;
   is_makeup: boolean;
   is_manual: boolean;
-  students: { id: string; first_name: string; last_name: string };
+  students: {
+    id: string;
+    first_name: string;
+    last_name: string;
+    subject_count: number;
+  };
   lesson_notes: { body: string; visibility: string; created_at: string }[];
 };
 
@@ -106,11 +111,17 @@ export async function loadSessionsInWindow(
             id: students.id,
             firstName: students.firstName,
             lastName: students.lastName,
+            subjectCount: students.subjectCount,
           })
           .from(students)
           .where(inArray(students.id, studentIds))
       : Promise.resolve(
-          [] as { id: string; firstName: string; lastName: string }[]
+          [] as {
+            id: string;
+            firstName: string;
+            lastName: string;
+            subjectCount: number;
+          }[]
         ),
     attendanceIds.length > 0
       ? db
@@ -134,11 +145,16 @@ export async function loadSessionsInWindow(
 
   const studentMap = new Map<
     string,
-    { id: string; first_name: string; last_name: string }
+    { id: string; first_name: string; last_name: string; subject_count: number }
   >(
     studentsData.map((s) => [
       s.id,
-      { id: s.id, first_name: s.firstName, last_name: s.lastName },
+      {
+        id: s.id,
+        first_name: s.firstName,
+        last_name: s.lastName,
+        subject_count: s.subjectCount,
+      },
     ])
   );
 

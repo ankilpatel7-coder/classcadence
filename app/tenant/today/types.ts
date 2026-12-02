@@ -18,12 +18,18 @@ export type TodayRow = {
   isMakeup: boolean;
   isManual: boolean;
   notes: { body: string; visibility: string; createdAt: string }[];
+  // How many subjects this student is signed up for (1 or 2). Scales the
+  // scheduled slot length below — a 2-subject student's timer runs for two
+  // back-to-back slots even though they're booked into one time slot.
+  subjectCount: number;
 };
 
-// How long the session is scheduled to run, in ms. This is the per-session
-// "time limit" a student's checked-in time is measured against.
+// How long this student's session actually runs, in ms — the scheduled
+// slot length times their subject count. This is the per-session "time
+// limit" a student's checked-in time is measured against.
 export function sessionLengthMs(row: TodayRow): number {
-  return new Date(row.endUtc).getTime() - new Date(row.startUtc).getTime();
+  const slotMs = new Date(row.endUtc).getTime() - new Date(row.startUtc).getTime();
+  return slotMs * row.subjectCount;
 }
 
 // How early a student joins the pinned board, ahead of their due time.
