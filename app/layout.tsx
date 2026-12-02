@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Roboto, JetBrains_Mono } from "next/font/google";
+import {
+  Fraunces,
+  Roboto,
+  JetBrains_Mono,
+  Baloo_Thambi_2,
+  Amatic_SC,
+} from "next/font/google";
 import "./globals.css";
 
 // Roboto — Google's canonical web font. Stands in for "Google Sans"
@@ -25,8 +31,25 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+// Landing page only — the chalkboard/bubbly headline pairing from the
+// marketing-page redesign. Scoped via these CSS vars so the app's own
+// Inter/Roboto UI typography (--font-ui) is untouched.
+const baloo = Baloo_Thambi_2({
+  subsets: ["latin"],
+  variable: "--font-baloo",
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
+});
+
+const amaticSc = Amatic_SC({
+  subsets: ["latin"],
+  variable: "--font-chalk",
+  display: "swap",
+  weight: ["700"],
+});
+
 export const metadata: Metadata = {
-  title: "ClassCadence — The rhythm of every great learning center.",
+  title: "ClassCadence — The calm way to run a learning center.",
   description:
     "Multi-tenant student management for supplemental learning centers. Replace paper schedules, sticky-note attendance, and missed-class chaos with a steady, parent-trusted rhythm.",
 };
@@ -46,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${roboto.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
+      className={`${roboto.variable} ${fraunces.variable} ${jetbrainsMono.variable} ${baloo.variable} ${amaticSc.variable}`}
     >
       <body className="font-ui antialiased">{children}</body>
     </html>

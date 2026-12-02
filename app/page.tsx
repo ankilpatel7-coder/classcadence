@@ -4,43 +4,38 @@ import {
   Clock,
   Users,
   AlertCircle,
-  MessageSquare,
+  Mail,
   Building2,
   Palette,
   Check,
-  Mail,
+  ChevronDown,
+  Search,
   Calendar,
-  ShieldCheck,
+  Bell,
   type LucideIcon,
 } from "lucide-react";
 
 /* ============================================================================
-   Landing page — Google Workspace aesthetic.
-   White background, Google blue (#1A73E8) primary, charcoal #202124 text,
-   light gray (#F8F9FA / pastel) feature surfaces, rounded-rect buttons, no
-   gradient washes. Section structure mirrors the previous dark version so
-   copy & mockup data port across cleanly.
+   Landing page — "kids-school" aesthetic, built from a real reference theme's
+   own palette and type system: amber #D18109 / cream #F6F1E4 / navy #25283E,
+   Baloo Thambi 2 (headlines) + Amatic SC (chalk accents) + Roboto (body).
+   Chunky navy outlines + offset "pressed-paper" shadows on cards & buttons.
 ============================================================================ */
-
-// Palette (Google Workspace):
-//   ink #202124  body #5F6368  mute #80868B  line #DADCE0  soft #F8F9FA
-//   blue #1A73E8 / #1666D2 / #E8F0FE
-//   green #1E8E3E / #E6F4EA
-//   red #D93025 / #FCE8E6
-//   yellow #F9AB00 / #FEF7E0
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-white text-[#202124] font-ui antialiased">
+    <main className="min-h-screen bg-white text-[#25283E] font-ui antialiased">
       <Nav />
       <Hero />
       <TrustStrip />
+      <ForBand />
       <Features />
       <ProductTour />
       <ParentComms />
       <ReminderShowcase />
       <HowItWorks />
       <Stats />
+      <FAQ />
       <CTAStrip />
       <Footer />
     </main>
@@ -48,7 +43,7 @@ export default function HomePage() {
 }
 
 /* -----------------------------------------------------------------------------
-   Logo glyph
+   Logo
 ----------------------------------------------------------------------------- */
 function Glyph({ size = 28 }: { size?: number }) {
   return (
@@ -68,34 +63,34 @@ function Glyph({ size = 28 }: { size?: number }) {
 ----------------------------------------------------------------------------- */
 function Nav() {
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-[#DADCE0]">
-      <div className="max-w-[1200px] mx-auto px-6 py-3 flex items-center justify-between">
+    <header className="sticky top-0 z-30 border-b-[3px] border-[#25283E] bg-white/95 backdrop-blur">
+      <div className="mx-auto flex max-w-[1160px] items-center justify-between px-6 py-3.5">
         <div className="flex items-center gap-2.5">
-          <Glyph size={28} />
-          <span className="text-[18px] font-medium text-[#202124] tracking-tight">
+          <Glyph size={30} />
+          <span className="font-baloo text-[18px] font-extrabold tracking-tight">
             ClassCadence
           </span>
         </div>
-        <nav className="hidden md:flex items-center gap-8 text-[14px] text-[#5F6368]">
-          <Link href="#features" className="hover:text-[#202124] transition-colors">
+        <nav className="hidden items-center gap-7 font-baloo text-[15px] font-semibold md:flex">
+          <Link href="#features" className="hover:text-[#D18109]">
             Features
           </Link>
-          <Link href="#how" className="hover:text-[#202124] transition-colors">
+          <Link href="#how" className="hover:text-[#D18109]">
             How it works
           </Link>
-          <Link href="/login" className="hover:text-[#202124] transition-colors">
+          <Link href="/login" className="hover:text-[#D18109]">
             Sign in
           </Link>
           <Link
             href="/signup"
-            className="inline-flex items-center px-5 py-2 bg-[#1A73E8] hover:bg-[#1666D2] text-white text-[14px] font-medium rounded-[6px] shadow-[0_1px_2px_rgba(60,64,67,0.18)] hover:shadow-[0_4px_12px_rgba(26,115,232,0.40)] transition-all"
+            className="inline-flex items-center rounded-full bg-[#D18109] px-5 py-2.5 text-[14px] font-bold text-white shadow-[0_4px_0_0_#A6690A] transition hover:translate-y-0.5 hover:shadow-[0_2px_0_0_#A6690A]"
           >
             Start free
           </Link>
         </nav>
         <Link
           href="/signup"
-          className="md:hidden inline-flex items-center px-4 py-2 bg-[#1A73E8] hover:bg-[#1666D2] text-white text-sm font-medium rounded-[6px]"
+          className="inline-flex items-center rounded-full bg-[#D18109] px-4 py-2 font-baloo text-sm font-bold text-white shadow-[0_3px_0_0_#A6690A] md:hidden"
         >
           Start free
         </Link>
@@ -109,122 +104,238 @@ function Nav() {
 ----------------------------------------------------------------------------- */
 function Hero() {
   return (
-    <section className="max-w-[1200px] mx-auto px-6 pt-20 md:pt-28 pb-16 text-center">
-      <h1 className="text-[#202124] font-bold leading-[1.05] tracking-[-0.025em] text-[48px] md:text-[72px]">
-        The Rhythm of Every
-        <br />
-        Great Learning Center.
-      </h1>
-      <p className="mt-6 mx-auto max-w-[680px] text-[18px] md:text-[20px] text-[#5F6368] leading-[1.5]">
-        Daily check-ins, automatic absence detection, and parent email reminders — all in one
-        calm dashboard, ready the evening you sign up.
-      </p>
-      <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <Link
-          href="/signup"
-          className="inline-flex items-center px-7 py-3 bg-[#1A73E8] hover:bg-[#1666D2] text-white text-[15px] font-medium rounded-[6px] shadow-[0_1px_2px_rgba(60,64,67,0.18)] hover:shadow-[0_4px_12px_rgba(26,115,232,0.40)] hover:-translate-y-0.5 transition-all"
-        >
-          Try ClassCadence for free
-        </Link>
-        <Link
-          href="/login"
-          className="inline-flex items-center px-7 py-3 border border-[#DADCE0] hover:border-[#9AA0A6] hover:bg-[#F8F9FA] text-[#1A73E8] text-[15px] font-medium rounded-[6px] transition-all"
-        >
-          Sign in
-        </Link>
+    <section className="relative overflow-hidden bg-[#F6F1E4] pt-16 text-center md:pt-20">
+      <div className="relative z-10 mx-auto max-w-[1160px] px-6">
+        <p className="font-chalk text-[28px] leading-none text-[#A6690A]">
+          Every center has a beat —
+        </p>
+        <h1 className="mx-auto mt-3 max-w-[18ch] font-baloo text-[44px] font-extrabold leading-[1.06] tracking-tight text-[#25283E] md:text-[72px]">
+          The calm way to run a{" "}
+          <span className="relative inline-block whitespace-nowrap text-[#A6690A]">
+            learning center
+            <svg
+              viewBox="0 0 300 20"
+              preserveAspectRatio="none"
+              aria-hidden
+              className="absolute inset-x-[-2%] bottom-[-0.14em] h-[0.3em] w-[104%]"
+            >
+              <path
+                d="M2 14 Q 75 4 150 12 T 298 10"
+                fill="none"
+                stroke="#D18109"
+                strokeWidth="7"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+          .
+        </h1>
+        <p className="mx-auto mt-6 max-w-[640px] text-[18px] leading-[1.6] text-[#6B6F80] md:text-[20px]">
+          Daily check-ins, automatic absence detection, and parent email
+          reminders — all in one calm dashboard, ready the evening you sign
+          up.
+        </p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Link
+            href="/signup"
+            className="inline-flex items-center rounded-full bg-[#D18109] px-8 py-4 font-baloo text-[16px] font-bold text-white shadow-[0_6px_0_0_#A6690A] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_0_#A6690A] active:translate-y-1.5 active:shadow-none"
+          >
+            Try ClassCadence free
+          </Link>
+          <Link
+            href="/login"
+            className="inline-flex items-center rounded-full border-[2.5px] border-[#25283E] px-8 py-4 font-baloo text-[16px] font-bold text-[#25283E] transition hover:bg-[#25283E] hover:text-white"
+          >
+            Sign in
+          </Link>
+        </div>
+        <p className="mt-5 text-[14px] font-medium text-[#6B6F80]">
+          No credit card required · Cancel anytime
+        </p>
+
+        <HeroGlance />
       </div>
-      <p className="mt-5 text-[13px] text-[#80868B]">
-        No credit card required · Cancel anytime
-      </p>
-      <HeroVideo />
+
+      <svg
+        viewBox="0 0 1440 64"
+        preserveAspectRatio="none"
+        aria-hidden
+        className="relative z-10 -mb-px block h-[56px] w-full"
+      >
+        <path
+          d="M0,32 C240,64 480,0 720,24 C960,48 1200,8 1440,32 L1440,64 L0,64 Z"
+          fill="#FFFFFF"
+        />
+      </svg>
     </section>
   );
 }
 
 /* -----------------------------------------------------------------------------
-   Hero trailer video — autoplays muted on load, loops, plays inline on iOS.
-   Wrapped in a soft frame with a tinted halo so the cut from white page
-   to video doesn't feel abrupt.
+   Hero signature — "Today, at a glance" settling card
 ----------------------------------------------------------------------------- */
-function HeroVideo() {
+const GLANCE_ROWS: {
+  initials: string;
+  bg: string;
+  name: string;
+  slot: string;
+  status: React.ReactNode;
+  delay: string;
+}[] = [
+  {
+    initials: "EJ",
+    bg: "#D18109",
+    name: "Ella Johnson",
+    slot: "4:00 PM · Early Learning",
+    status: (
+      <span className="inline-flex items-center gap-1.5 text-[#3F9142]">
+        <Check size={14} strokeWidth={3} /> Checked in
+      </span>
+    ),
+    delay: "0.1s",
+  },
+  {
+    initials: "HC",
+    bg: "#3F9142",
+    name: "Hao Chen",
+    slot: "4:00 PM · Regular Class",
+    status: (
+      <span className="inline-flex items-center gap-1.5 text-[#3F9142]">
+        <Check size={14} strokeWidth={3} /> Checked in
+      </span>
+    ),
+    delay: "0.5s",
+  },
+  {
+    initials: "OR",
+    bg: "#25283E",
+    name: "Olivia Reyes",
+    slot: "4:30 PM · Early Learning",
+    status: <span className="font-mono text-[#6B6F80]">00:04:12</span>,
+    delay: "0.9s",
+  },
+];
+
+function HeroGlance() {
   return (
-    <div className="mt-16 md:mt-20 mx-auto max-w-[1100px]">
-      <div className="relative">
-        {/* Soft tinted halo behind the frame */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-8 -inset-y-4 rounded-[32px] bg-[#1A73E8]/10 blur-2xl"
-        />
-        <div className="relative rounded-[16px] overflow-hidden bg-[#F8F9FA] border border-[#DADCE0] shadow-[0_24px_60px_-20px_rgba(60,64,67,0.30)] transition-shadow duration-300 hover:shadow-[0_32px_80px_-20px_rgba(60,64,67,0.40)]">
-          <video
-            src="/trailer.mp4"
-            poster="/screenshots/home.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="block w-full h-auto"
-          />
+    <div className="relative z-10 mx-auto mt-14 max-w-[560px] md:mt-16">
+      <div className="-rotate-[1.2deg] rounded-[28px] border-[3px] border-[#25283E] bg-white text-left shadow-[8px_10px_0_0_#25283E]">
+        <div className="flex items-center gap-2.5 rounded-t-[25px] border-b-[3px] border-[#25283E] bg-[#FBE8C6] px-5 py-4">
+          <span className="font-baloo flex-1 text-[15px] font-bold">
+            Today · Spring Valley West
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#A6690A]">
+            <span className="inline-block h-2 w-2 animate-[lp-breathe_2.4s_ease-in-out_infinite] rounded-full bg-[#D18109] motion-reduce:animate-none" />
+            Live
+          </span>
         </div>
+        {GLANCE_ROWS.map((r, i) => (
+          <div
+            key={r.name}
+            className={`flex items-center gap-3 px-5 py-3.5 opacity-0 [animation-fill-mode:forwards] animate-[lp-settle_0.5s_ease] motion-reduce:opacity-100 motion-reduce:animate-none ${
+              i < GLANCE_ROWS.length - 1
+                ? "border-b-2 border-dashed border-[#C2C2C9]"
+                : ""
+            }`}
+            style={{ animationDelay: r.delay }}
+          >
+            <span
+              className="font-baloo flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-[#25283E] text-[12px] font-bold text-white"
+              style={{ backgroundColor: r.bg }}
+            >
+              {r.initials}
+            </span>
+            <div className="min-w-0">
+              <p className="font-baloo truncate text-[14px] font-semibold">
+                {r.name}
+              </p>
+              <p className="text-[12px] text-[#6B6F80]">{r.slot}</p>
+            </div>
+            <span className="ml-auto flex-none text-[13px] font-bold">
+              {r.status}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
 /* -----------------------------------------------------------------------------
-   Trust strip — flat, simple, light-gray surface
+   Trust strip
 ----------------------------------------------------------------------------- */
 function TrustStrip() {
   return (
-    <section className="bg-[#F8F9FA] border-y border-[#DADCE0]">
-      <div className="max-w-[1200px] mx-auto px-6 py-10">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14 text-center md:text-left">
-          <TrustBlock
-            label="Designed for"
-            body="Worksheet-based learning · two-day weekly schedules"
-          />
-          <Divider />
-          <TrustBlock
-            label="Built with"
-            body={
-              <span className="flex items-center gap-4 text-[14px] text-[#5F6368]">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck size={16} className="text-[#1E8E3E]" />
-                  COPPA-aware
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck size={16} className="text-[#1E8E3E]" />
-                  FERPA-friendly
-                </span>
-              </span>
-            }
-          />
-          <Divider />
-          <TrustBlock label="Reminders" body="Parent email · in-app dashboard" />
-        </div>
+    <section className="bg-white">
+      <div className="mx-auto flex max-w-[1160px] flex-col items-center justify-center gap-8 px-6 py-7 text-center md:flex-row md:gap-10 md:text-left">
+        <TrustBlock
+          label="Designed for"
+          body="Worksheet-based learning · two-day weekly schedules"
+        />
+        <Divider />
+        <TrustBlock label="Built with" body="COPPA-aware · FERPA-friendly" />
+        <Divider />
+        <TrustBlock label="Reminders" body="Parent email · in-app notifications" />
       </div>
     </section>
   );
 }
 
-function TrustBlock({ label, body }: { label: string; body: React.ReactNode }) {
+function TrustBlock({ label, body }: { label: string; body: string }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.08em] text-[#80868B] font-bold">
+      <p className="font-chalk text-[20px] leading-none text-[#A6690A]">
         {label}
       </p>
-      <div className="mt-1.5 text-[14px] text-[#202124]">{body}</div>
+      <p className="mt-1.5 text-[14px] font-medium">{body}</p>
     </div>
   );
 }
 
 function Divider() {
-  return <div className="hidden md:block h-10 w-px bg-[#DADCE0]" />;
+  return <div className="hidden h-10 w-[2px] rounded-full bg-[#C2C2C9] md:block" />;
 }
 
 /* -----------------------------------------------------------------------------
-   Section heading helper — Google's understated centered title pattern
+   Who it's for
+----------------------------------------------------------------------------- */
+const FOR_CHIPS: { label: string; sw: string }[] = [
+  { label: "Tutoring & test prep", sw: "#D18109" },
+  { label: "Music & art lessons", sw: "#3F9142" },
+  { label: "Language schools", sw: "#D1500F" },
+  { label: "STEM & coding clubs", sw: "#25283E" },
+  { label: "Dance & movement studios", sw: "#D18109" },
+  { label: "After-school enrichment", sw: "#3F9142" },
+];
+
+function ForBand() {
+  return (
+    <section className="bg-white pt-5 pb-11 text-center">
+      <div className="mx-auto max-w-[1160px] px-6">
+        <p className="mb-4 text-[14px] font-semibold text-[#6B6F80]">
+          Built for any program that runs on a weekly rhythm —
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          {FOR_CHIPS.map((c) => (
+            <span
+              key={c.label}
+              className="font-baloo inline-flex items-center gap-2 rounded-full border-2 border-[#25283E] bg-white px-4 py-2 text-[13px] font-semibold"
+            >
+              <span
+                className="inline-block h-2 w-2 flex-none rounded-full"
+                style={{ backgroundColor: c.sw }}
+              />
+              {c.label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -----------------------------------------------------------------------------
+   Section heading helper
 ----------------------------------------------------------------------------- */
 function SectionHead({
   eyebrow,
@@ -236,17 +347,17 @@ function SectionHead({
   body?: string;
 }) {
   return (
-    <div className="text-center mb-14 max-w-[720px] mx-auto">
+    <div className="mx-auto mb-[3.25rem] max-w-[680px] text-center">
       {eyebrow ? (
-        <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#1A73E8] mb-3">
+        <p className="font-chalk mb-1 text-[26px] leading-none text-[#A6690A]">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="text-[#202124] font-bold leading-[1.1] tracking-[-0.02em] text-[36px] md:text-[52px]">
+      <h2 className="font-baloo text-[32px] font-extrabold leading-[1.15] tracking-tight md:text-[46px]">
         {title}
       </h2>
       {body ? (
-        <p className="mt-5 text-[16px] md:text-[18px] text-[#5F6368] leading-[1.5]">
+        <p className="mx-auto mt-4 max-w-[560px] text-[16px] leading-[1.6] text-[#6B6F80] md:text-[18px]">
           {body}
         </p>
       ) : null}
@@ -255,73 +366,74 @@ function SectionHead({
 }
 
 /* -----------------------------------------------------------------------------
-   Features — Google-style pastel-filled cards
+   Features
 ----------------------------------------------------------------------------- */
 function Features() {
   return (
-    <section id="features" className="max-w-[1200px] mx-auto px-6 py-24 md:py-28">
-      <SectionHead
-        eyebrow="Capabilities"
-        title={<>Everything Your Center Runs On, In One Place.</>}
-        body="Built to replace the clipboard, the group text, and the spreadsheet — without replacing the human touch that keeps families coming back."
-      />
-
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <FeatureCard
-          Icon={Clock}
-          tone="blue"
-          title="One-tap check-in"
-          body="Open Today, see who's expected, check students in with a single tap. A live timer counts the minutes they've been on-site. Check out the same way."
+    <section id="features" className="bg-[#F6F1E4] px-6 py-24 md:py-28">
+      <div className="mx-auto max-w-[1160px]">
+        <SectionHead
+          eyebrow="Capabilities"
+          title="Everything your center runs on, in one place."
+          body="Built to replace the clipboard, the group text, and the spreadsheet — without replacing the human touch that keeps families coming back."
         />
-        <FeatureCard
-          Icon={Users}
-          tone="green"
-          title="Student-first records"
-          body="Parent contact info lives directly on the student. No separate household table to maintain. Add a sibling in seconds — each carries their own enrollment, attendance, and notes."
-        />
-        <FeatureCard
-          Icon={AlertCircle}
-          tone="red"
-          title="Automatic absence detection"
-          body="When a session ends and a student never showed, the system marks them absent and notifies the parent — without anyone having to remember."
-        />
-        <FeatureCard
-          Icon={Mail}
-          tone="yellow"
-          title="Automatic parent email"
-          body="Enrollment confirmations, day-of class reminders, absence alerts, and make-up offers. Each sent from your branded sender. Per-parent opt-out respected."
-        />
-        <FeatureCard
-          Icon={Building2}
-          tone="blue"
-          title="Multi-location ready"
-          body="Add a second center with its own hours, classrooms, and team. Each location keeps its own timezone and schedule. Tenant admins see everything; staff see just their own."
-        />
-        <FeatureCard
-          Icon={Palette}
-          tone="green"
-          title="Your brand, end to end"
-          body="Your logo, your primary color, your sender name and address. Parents see your center in every email and every page — never our name."
-        />
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <FeatureCard
+            Icon={Clock}
+            tone="amber"
+            title="One-tap check-in"
+            body="Open Today, see who's expected, check students in with a single tap. A live timer counts the minutes they've been on-site. Check out the same way."
+          />
+          <FeatureCard
+            Icon={Users}
+            tone="green"
+            title="Student-first records"
+            body="Parent contact info lives directly on the student. No separate household table to maintain. Add a sibling in seconds — each carries their own enrollment, attendance, and notes."
+          />
+          <FeatureCard
+            Icon={AlertCircle}
+            tone="red"
+            title="Automatic absence detection"
+            body="When a session ends and a student never showed, the system marks them absent and notifies the parent — without anyone having to remember."
+          />
+          <FeatureCard
+            Icon={Mail}
+            tone="amber"
+            title="Automatic parent email"
+            body="Enrollment confirmations, day-of class reminders, absence alerts, and make-up offers. Each sent from your branded sender. Per-parent opt-out respected."
+          />
+          <FeatureCard
+            Icon={Building2}
+            tone="navy"
+            title="Multi-location ready"
+            body="Add a second center with its own hours, classrooms, and team. Each location keeps its own timezone and schedule. Tenant admins see everything; staff see just their own."
+          />
+          <FeatureCard
+            Icon={Palette}
+            tone="green"
+            title="Your brand, end to end"
+            body="Your logo, your primary color, your sender name and address. Parents see your center in every email and every page — never ours."
+          />
+        </div>
       </div>
     </section>
   );
 }
 
-type FeatureTone = "blue" | "green" | "red" | "yellow";
+type FeatureTone = "amber" | "green" | "red" | "navy";
 
 const FEATURE_TONES: Record<FeatureTone, { bg: string; icon: string }> = {
-  blue: { bg: "#E8F0FE", icon: "#1A73E8" },
-  green: { bg: "#E6F4EA", icon: "#1E8E3E" },
-  red: { bg: "#FCE8E6", icon: "#D93025" },
-  yellow: { bg: "#FEF7E0", icon: "#B86E00" },
+  amber: { bg: "#FBE8C6", icon: "#A6690A" },
+  green: { bg: "#E3F3E1", icon: "#3F9142" },
+  red: { bg: "#FBE4D8", icon: "#D1500F" },
+  navy: { bg: "#EEF0F6", icon: "#25283E" },
 };
 
 function FeatureCard({
   Icon,
   title,
   body,
-  tone = "blue",
+  tone = "amber",
 }: {
   Icon: LucideIcon;
   title: string;
@@ -330,64 +442,162 @@ function FeatureCard({
 }) {
   const t = FEATURE_TONES[tone];
   return (
-    <div
-      className="group rounded-[16px] p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_-16px_rgba(60,64,67,0.25)]"
-      style={{ backgroundColor: t.bg }}
-    >
+    <div className="group rounded-[22px] border-[2.5px] border-[#25283E] bg-white p-7 shadow-[5px_6px_0_0_#25283E] transition hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_9px_0_0_#25283E]">
       <div
-        className="w-11 h-11 rounded-full flex items-center justify-center mb-5 bg-white shadow-[0_1px_4px_rgba(60,64,67,0.10)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
-        style={{ color: t.icon }}
+        className="mb-4 flex h-12 w-12 items-center justify-center rounded-[14px] border-[2.5px] border-[#25283E]"
+        style={{ backgroundColor: t.bg, color: t.icon }}
       >
         <Icon size={22} />
       </div>
-      <h3 className="text-[20px] text-[#202124] font-bold mb-2 tracking-tight">
+      <h3 className="font-baloo mb-2 text-[18px] font-bold tracking-tight">
         {title}
       </h3>
-      <p className="text-[14px] text-[#5F6368] leading-[1.6]">{body}</p>
+      <p className="text-[14px] leading-[1.65] text-[#6B6F80]">{body}</p>
     </div>
   );
 }
 
 /* -----------------------------------------------------------------------------
-   Parent communications showcase
+   Product tour
+----------------------------------------------------------------------------- */
+function ProductTour() {
+  return (
+    <section className="px-6 py-24 md:py-28">
+      <div className="mx-auto max-w-[1160px]">
+        <SectionHead
+          eyebrow="See it in action"
+          title="One tool, every screen your front desk needs."
+          body="Today, Schedule, Students, and Make-ups — all built around the same weekly rhythm, so nothing needs re-entering twice."
+        />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <TourCard title="Today">
+            <TourRow dot="#3F9142" label="Ella Johnson" trail="4:00 PM" />
+            <TourRow dot="#3F9142" label="Hao Chen" trail="4:00 PM" />
+            <TourRow dot="#D18109" label="Olivia Reyes" trail="00:04:12" />
+          </TourCard>
+          <TourCard title="Schedule">
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              {["Mon", "Wed"].map((day) => (
+                <div key={day}>
+                  <p className="font-baloo mb-1.5 text-center font-bold">
+                    {day}
+                  </p>
+                  <div className="mb-1.5 rounded-[7px] border-[1.5px] border-[#D18109] px-1.5 py-1 text-center">
+                    Math 2:00
+                  </div>
+                  <div className="rounded-[7px] border-[1.5px] border-[#3F9142] px-1.5 py-1 text-center">
+                    Reading 2:30
+                  </div>
+                </div>
+              ))}
+            </div>
+          </TourCard>
+          <TourCard title="Students">
+            <div className="mb-1 flex items-center gap-1.5 rounded-full border-[1.5px] border-[#C2C2C9] px-2.5 py-1.5 text-[11px] text-[#6B6F80]">
+              <Search size={12} /> Search students…
+            </div>
+            <TourRow dot="#D18109" label="Ella J." trail="Grade 3" />
+            <TourRow dot="#3F9142" label="Hao C." trail="Grade 5" />
+          </TourCard>
+          <TourCard title="Make-ups">
+            <TourRow dot="#D1500F" label="Marcus T." pill="Offer" />
+            <TourRow dot="#D1500F" label="Priya S." pill="Offer" />
+          </TourCard>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TourCard({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="overflow-hidden rounded-[20px] border-[2.5px] border-[#25283E] bg-white shadow-[5px_6px_0_0_#25283E] transition hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_9px_0_0_#25283E]">
+      <div className="font-baloo border-b-[2.5px] border-[#25283E] bg-[#F6F1E4] px-4 py-3 text-[13px] font-bold">
+        {title}
+      </div>
+      <div className="flex min-h-[168px] flex-col justify-center gap-2 p-4">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function TourRow({
+  dot,
+  label,
+  trail,
+  pill,
+}: {
+  dot: string;
+  label: string;
+  trail?: string;
+  pill?: string;
+}) {
+  return (
+    <div className="flex items-center gap-2 rounded-[8px] border-[1.5px] border-[#C2C2C9] px-2.5 py-1.5 text-[12px]">
+      <span
+        className="h-[7px] w-[7px] flex-none rounded-full"
+        style={{ backgroundColor: dot }}
+      />
+      {label}
+      {trail ? (
+        <span className="ml-auto text-[11px] text-[#6B6F80]">{trail}</span>
+      ) : null}
+      {pill ? (
+        <span className="font-baloo ml-auto whitespace-nowrap rounded-full bg-[#D18109] px-2.5 py-0.5 text-[11px] font-bold text-white">
+          {pill}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/* -----------------------------------------------------------------------------
+   Parent communications
 ----------------------------------------------------------------------------- */
 function ParentComms() {
   return (
-    <section className="bg-white">
-      <div className="max-w-[1200px] mx-auto px-6 py-24 md:py-28">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <div>
-            <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#1A73E8] mb-3">
-              Stay In Sync
-            </p>
-            <h2 className="text-[#202124] font-bold leading-[1.1] tracking-[-0.02em] text-[36px] md:text-[52px]">
-              Parents Stay Informed. You Stay Focused.
-            </h2>
-            <p className="mt-5 text-[16px] md:text-[18px] text-[#5F6368] leading-[1.5]">
-              Every reminder, absence alert, and make-up offer is sent automatically — branded as
-              you. The same events surface in your in-app bell, so you can see at a glance what
-              just happened.
-            </p>
-            <ul className="mt-8 space-y-3">
-              <FeatureBullet>
-                Day-of reminders go out each morning automatically
-              </FeatureBullet>
-              <FeatureBullet>
-                Marked absent? Parent gets an email instantly, and you see it on your dashboard
-              </FeatureBullet>
-              <FeatureBullet>
-                Make-up offers include a one-tap accept/decline link for parents
-              </FeatureBullet>
-              <FeatureBullet>
-                Per-student email opt-out honored, no extra config
-              </FeatureBullet>
-            </ul>
-          </div>
+    <section className="bg-[#F6F1E4] px-6 py-24 md:py-28">
+      <div className="mx-auto grid max-w-[1160px] items-center gap-12 md:grid-cols-2 md:gap-16">
+        <div>
+          <p className="font-chalk text-[26px] leading-none text-[#A6690A]">
+            Stay in sync
+          </p>
+          <h2 className="font-baloo mt-2.5 text-[32px] font-extrabold leading-[1.15] tracking-tight md:text-[46px]">
+            Parents stay informed. You stay focused.
+          </h2>
+          <p className="mt-[1.125rem] text-[16px] leading-[1.6] text-[#6B6F80] md:text-[18px]">
+            Every reminder, absence alert, and make-up offer is sent
+            automatically — branded as you. The same events surface in your
+            in-app notifications, so you see at a glance what just happened.
+          </p>
+          <ul className="mt-7 space-y-3.5">
+            <FeatureBullet>
+              Day-of reminders go out each morning automatically
+            </FeatureBullet>
+            <FeatureBullet>
+              Marked absent? Parent gets an email instantly, and you see it
+              on your dashboard
+            </FeatureBullet>
+            <FeatureBullet>
+              Make-up offers include a one-tap accept/decline link for
+              parents
+            </FeatureBullet>
+            <FeatureBullet>
+              Per-student email opt-out honored, no extra config
+            </FeatureBullet>
+          </ul>
+        </div>
 
-          <div className="space-y-5">
-            <EmailMockup />
-            <BellMockup />
-          </div>
+        <div className="flex flex-col gap-[1.125rem]">
+          <EmailMockup />
+          <BellMockup />
         </div>
       </div>
     </section>
@@ -396,12 +606,195 @@ function ParentComms() {
 
 function FeatureBullet({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex items-start gap-3 text-[15px] text-[#202124]">
-      <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-[#E6F4EA] flex items-center justify-center">
-        <Check size={12} className="text-[#1E8E3E]" />
+    <li className="flex items-start gap-3 text-[15px] font-medium leading-[1.55]">
+      <span className="mt-0.5 flex h-[1.375rem] w-[1.375rem] flex-none items-center justify-center rounded-full border-2 border-[#3F9142] bg-[#E3F3E1] text-[#3F9142]">
+        <Check size={12} strokeWidth={3} />
       </span>
-      <span className="leading-[1.6]">{children}</span>
+      {children}
     </li>
+  );
+}
+
+function EmailMockup() {
+  return (
+    <div className="overflow-hidden rounded-[20px] border-[2.5px] border-[#25283E] bg-white shadow-[6px_7px_0_0_#25283E]">
+      <div className="p-5">
+        <div className="mb-4 flex items-center gap-2.5">
+          <div className="font-baloo flex h-9 w-9 items-center justify-center rounded-[12px] border-2 border-[#25283E] bg-[#FBE8C6] text-[15px] font-extrabold text-[#A6690A]">
+            S
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-baloo truncate text-[14px] font-bold">
+              Spring Valley Learning Center
+            </p>
+            <p className="truncate text-[11px] text-[#6B6F80]">
+              noreply@svlearning.com → o.johnson@gmail.com
+            </p>
+          </div>
+        </div>
+        <p className="font-baloo mb-1.5 text-[16px] font-bold text-[#A6690A]">
+          Reminder: Ella has class today
+        </p>
+        <p className="mb-3 text-[14px] leading-[1.6] text-[#3A3F5C]">
+          Hi Olivia, just a reminder that <strong>Ella</strong> has class
+          today.
+        </p>
+        <div className="mb-3 rounded-[14px] border-2 border-dashed border-[#C2C2C9] bg-[#F6F1E4] px-3 py-2.5">
+          <p className="font-baloo text-[13px] font-bold">Monday, May 24</p>
+          <p className="font-mono text-[12px] text-[#6B6F80]">
+            4:00 PM – 4:30 PM
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#6B6F80]">Early Learning</p>
+        </div>
+        <p className="text-[14px] text-[#3A3F5C]">
+          See you there! — Spring Valley Learning Center
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function BellMockup() {
+  return (
+    <div className="overflow-hidden rounded-[20px] border-[2.5px] border-[#25283E] bg-white shadow-[6px_7px_0_0_#25283E]">
+      <div className="flex items-center gap-2.5 border-b-[2.5px] border-[#25283E] bg-[#F6F1E4] px-[1.125rem] py-3.5">
+        <Bell size={16} className="text-[#25283E]" />
+        <p className="font-baloo flex-1 text-[14px] font-bold">
+          Notifications
+        </p>
+        <p className="text-[11px] text-[#6B6F80]">Just now</p>
+      </div>
+      <NotifRow
+        title="Ella Johnson enrolled in Early Learning"
+        sub="Mon 4:00 PM"
+        time="2m ago"
+        dot="#D18109"
+      />
+      <NotifRow
+        title="Hao Chen marked absent"
+        sub="Regular Class · 4:00 PM"
+        time="14m ago"
+        dot="#D1500F"
+      />
+      <NotifRow
+        title="Make-up offer sent to Olivia"
+        sub="Fri 5:00 PM — awaiting response"
+        time="1h ago"
+        dot="#3F9142"
+      />
+    </div>
+  );
+}
+
+function NotifRow({
+  title,
+  sub,
+  time,
+  dot,
+}: {
+  title: string;
+  sub: string;
+  time: string;
+  dot: string;
+}) {
+  return (
+    <div className="flex items-start gap-2.5 border-b border-dashed border-[#C2C2C9] px-[1.125rem] py-3 last:border-b-0">
+      <span
+        className="mt-1.5 inline-block h-2 w-2 flex-none rounded-full"
+        style={{ backgroundColor: dot }}
+      />
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px] font-medium leading-snug">{title}</p>
+        <p className="mt-0.5 text-[11px] text-[#6B6F80]">{sub}</p>
+      </div>
+      <p className="flex-none whitespace-nowrap text-[10px] text-[#6B6F80]">
+        {time}
+      </p>
+    </div>
+  );
+}
+
+/* -----------------------------------------------------------------------------
+   Reminder showcase
+----------------------------------------------------------------------------- */
+function ReminderShowcase() {
+  return (
+    <section className="px-6 py-24 md:py-28">
+      <div className="mx-auto max-w-[1160px]">
+        <SectionHead
+          eyebrow="Every message, already written"
+          title="Three emails you'll never type yourself."
+          body="Each one fires on its own trigger, branded as your center, with no template to maintain."
+        />
+        <div className="grid gap-6 md:grid-cols-3">
+          <ReminderCard
+            tag="Day-of reminder"
+            tagBg="#FBE8C6"
+            tagColor="#A6690A"
+            Icon={Calendar}
+            subject="Ella has class today"
+            body="Sent automatically each morning for every session that day, while the student is still expected."
+            slot="Mon 4:00 PM · Early Learning"
+          />
+          <ReminderCard
+            tag="Absence alert"
+            tagBg="#FBE4D8"
+            tagColor="#D1500F"
+            Icon={AlertCircle}
+            subject="Hao missed class today"
+            body="Sent the moment a session ends with no check-in — the parent and your dashboard find out at the same time."
+            slot="Regular Class · 4:00 PM"
+          />
+          <ReminderCard
+            tag="Make-up offer"
+            tagBg="#E3F3E1"
+            tagColor="#3F9142"
+            Icon={Check}
+            subject="A make-up spot for Olivia"
+            body="One-tap accept/decline link — the parent picks a session, and it lands straight on your Today page."
+            slot="Fri 5:00 PM · open spot"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ReminderCard({
+  tag,
+  tagBg,
+  tagColor,
+  Icon,
+  subject,
+  body,
+  slot,
+}: {
+  tag: string;
+  tagBg: string;
+  tagColor: string;
+  Icon: LucideIcon;
+  subject: string;
+  body: string;
+  slot: string;
+}) {
+  return (
+    <div className="overflow-hidden rounded-[20px] border-[2.5px] border-[#25283E] bg-white shadow-[5px_6px_0_0_#25283E]">
+      <div
+        className="font-baloo flex items-center gap-2 border-b-[2.5px] border-[#25283E] px-4 py-2.5 text-[13px] font-bold"
+        style={{ backgroundColor: tagBg, color: tagColor }}
+      >
+        <Icon size={15} /> {tag}
+      </div>
+      <div className="p-[1.125rem]">
+        <p className="font-baloo mb-1.5 text-[15px] font-bold">{subject}</p>
+        <p className="mb-3 text-[13px] leading-[1.6] text-[#3A3F5C]">
+          {body}
+        </p>
+        <div className="rounded-[12px] border-2 border-dashed border-[#C2C2C9] bg-[#F6F1E4] px-3 py-2 text-[12px]">
+          {slot}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -410,37 +803,53 @@ function FeatureBullet({ children }: { children: React.ReactNode }) {
 ----------------------------------------------------------------------------- */
 function HowItWorks() {
   return (
-    <section id="how" className="bg-white">
-      <div className="max-w-[1200px] mx-auto px-6 py-24 md:py-28">
-        <SectionHead
-          eyebrow="How It Works"
-          title={<>Paper to Digital, In One Evening.</>}
-        />
-
-        <div className="grid md:grid-cols-3 gap-5">
+    <section id="how" className="bg-[#F6F1E4] px-6 py-24 md:py-28">
+      <div className="mx-auto max-w-[1160px]">
+        <SectionHead eyebrow="How it works" title="Paper to digital, in one evening." />
+        <div className="grid gap-5 md:grid-cols-3">
           <StepCard
             n={1}
-            tone="blue"
-            title="Set Up Your Center"
+            title="Set up your center"
             body="Add operating hours, classrooms, and weekly time slots. Upload your logo and pick your brand color. Invite your team."
           >
-            <StepMockSchedule />
+            <div className="flex w-full flex-col gap-2">
+              <ScheduleRow dot="#D18109" time="2:00–2:30" label="Math" />
+              <ScheduleRow dot="#3F9142" time="2:30–3:00" label="Reading" />
+              <ScheduleRow dot="#D18109" time="3:00–3:30" label="Math" />
+            </div>
           </StepCard>
           <StepCard
             n={2}
-            tone="green"
-            title="Add Your Students"
-            body="Enter each student once — parent contact info lives right on the record. Assign them to a classroom and time slot. Their parent gets a confirmation email automatically."
+            title="Add your students"
+            body="Enter each student once — parent contact info lives right on the record. Assign them to a classroom and time slot. Parents get a confirmation automatically."
           >
-            <StepMockImport />
+            <div className="w-full text-[13px] font-medium">
+              {["Ella Johnson", "Hao Chen", "Olivia Reyes"].map((n, i) => (
+                <div
+                  key={n}
+                  className={`flex items-center justify-between py-1.5 ${
+                    i < 2 ? "border-b border-dashed border-[#C2C2C9]" : ""
+                  }`}
+                >
+                  <span>{n}</span>
+                  <span className="text-[11px] font-bold text-[#3F9142]">
+                    Added
+                  </span>
+                </div>
+              ))}
+            </div>
           </StepCard>
           <StepCard
             n={3}
-            tone="yellow"
-            title="Run Calmer"
+            title="Run calmer"
             body="The Today page opens to the next session. Check-ins are one tap. Reminders fire each morning. Make-ups never slip through the cracks."
           >
-            <StepMockReminder />
+            <div className="flex items-center gap-2.5 rounded-[14px] border-[2.5px] border-[#25283E] bg-white px-[1.125rem] py-2.5 shadow-[4px_5px_0_0_#25283E]">
+              <span className="inline-block h-2 w-2 animate-[lp-breathe_2.4s_ease-in-out_infinite] rounded-full bg-[#D18109] motion-reduce:animate-none" />
+              <span className="font-baloo text-[18px] font-bold text-[#A6690A]">
+                00:14:32
+              </span>
+            </div>
           </StepCard>
         </div>
       </div>
@@ -448,35 +857,54 @@ function HowItWorks() {
   );
 }
 
+function ScheduleRow({
+  dot,
+  time,
+  label,
+}: {
+  dot: string;
+  time: string;
+  label: string;
+}) {
+  return (
+    <div className="flex items-center gap-2.5 rounded-[12px] border-2 border-[#25283E] bg-white px-3 py-2 text-[13px] font-medium">
+      <span
+        className="h-2.5 w-2.5 flex-none rounded-[3px]"
+        style={{ backgroundColor: dot }}
+      />
+      {time}
+      <span className="text-[#6B6F80]">{label}</span>
+    </div>
+  );
+}
+
 function StepCard({
   n,
-  tone,
   title,
   body,
   children,
 }: {
   n: number;
-  tone: FeatureTone;
   title: string;
   body: string;
   children?: React.ReactNode;
 }) {
-  const t = FEATURE_TONES[tone];
   return (
-    <div className="group rounded-[16px] border border-[#DADCE0] bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_-16px_rgba(60,64,67,0.25)]">
-      <div className="p-7">
-        <div
-          className="w-9 h-9 rounded-full flex items-center justify-center mb-4 font-medium text-[15px]"
-          style={{ backgroundColor: t.bg, color: t.icon }}
-        >
+    <div className="overflow-hidden rounded-[22px] border-[2.5px] border-[#25283E] bg-white shadow-[5px_6px_0_0_#25283E] transition hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_9px_0_0_#25283E]">
+      <div className="p-[1.625rem] pb-5">
+        <div className="font-baloo flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border-2 border-[#25283E] bg-[#D18109] text-[15px] font-extrabold text-white">
           {n}
         </div>
-        <h3 className="text-[20px] text-[#202124] font-bold mb-2 tracking-tight">
+        <h3 className="font-baloo mt-3.5 text-[18px] font-bold tracking-tight">
           {title}
         </h3>
-        <p className="text-[14px] text-[#5F6368] leading-[1.6]">{body}</p>
+        <p className="mt-2 text-[14px] leading-[1.65] text-[#6B6F80]">
+          {body}
+        </p>
       </div>
-      <div className="border-t border-[#DADCE0] bg-[#F8F9FA] p-5">{children}</div>
+      <div className="min-h-[120px] border-t-[2.5px] border-[#25283E] bg-[#F6F1E4] p-5">
+        {children}
+      </div>
     </div>
   );
 }
@@ -486,31 +914,101 @@ function StepCard({
 ----------------------------------------------------------------------------- */
 function Stats() {
   return (
-    <section className="bg-[#F8F9FA] border-y border-[#DADCE0]">
-      <div className="max-w-[1200px] mx-auto px-6 py-20">
-        <div className="grid md:grid-cols-3 gap-10 text-center">
-          <Stat figure="One Tap" label="To check a student in. No paper, no clipboard." />
-          <Stat figure="Automatic" label="Absence detection — no admin has to remember." />
-          <Stat
-            figure="One Evening"
-            label="From signing up to the first real check-in."
-          />
-        </div>
+    <section className="bg-[#25283E] text-white">
+      <div className="mx-auto grid max-w-[1160px] grid-cols-1 md:grid-cols-3">
+        <Stat figure="One tap" label="To check a student in. No paper, no clipboard." first />
+        <Stat
+          figure="Automatic"
+          label="Absence detection — no admin has to remember."
+        />
+        <Stat figure="One evening" label="From signing up to the first real check-in." />
       </div>
     </section>
   );
 }
 
-function Stat({ figure, label }: { figure: string; label: string }) {
+function Stat({
+  figure,
+  label,
+  first,
+}: {
+  figure: string;
+  label: string;
+  first?: boolean;
+}) {
   return (
-    <div>
-      <p className="text-[#1A73E8] font-bold text-[44px] md:text-[56px] tracking-[-0.025em] leading-tight">
+    <div
+      className={`border-dashed border-white/25 px-7 py-[3.375rem] text-center md:border-l-2 ${
+        first ? "md:border-l-0" : "border-t-2 md:border-t-0"
+      } first:border-t-0`}
+    >
+      <p className="font-baloo text-[28px] font-extrabold text-[#D18109]">
         {figure}
       </p>
-      <p className="mt-2 text-[14px] text-[#5F6368] leading-[1.5] max-w-[260px] mx-auto">
+      <p className="mx-auto mt-2.5 max-w-[240px] text-[14px] leading-[1.6] text-white/80">
         {label}
       </p>
     </div>
+  );
+}
+
+/* -----------------------------------------------------------------------------
+   FAQ
+----------------------------------------------------------------------------- */
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Do I need a credit card to start?",
+    a: "No. Sign up and start running your center the same evening — a card is only needed if you decide to stay.",
+  },
+  {
+    q: "Can it handle more than one location?",
+    a: "Yes. Add a second center with its own hours, classrooms, and team. Tenant admins see everything; staff only see their own location.",
+  },
+  {
+    q: "What if a parent doesn't want the emails?",
+    a: "Each parent can opt out per student, right from their own settings — no extra configuration for you.",
+  },
+  {
+    q: "Is my students' data handled responsibly?",
+    a: "Built COPPA-aware and FERPA-friendly from day one — every student on the platform is a minor, so that's the baseline, not an add-on.",
+  },
+  {
+    q: "Will it look like your product or mine?",
+    a: "Yours. Your logo, your color, your sender name and address — on every page and every email parents see.",
+  },
+  {
+    q: "How long does setup actually take?",
+    a: "Most centers are live the same evening: add your hours and classrooms, add your students, and the first reminder goes out automatically the next morning.",
+  },
+];
+
+function FAQ() {
+  return (
+    <section className="px-6 py-24 md:py-28">
+      <div className="mx-auto max-w-[1160px]">
+        <SectionHead eyebrow="Questions" title="Before you start." />
+        <div className="mx-auto flex max-w-[760px] flex-col gap-3.5">
+          {FAQS.map((item, i) => (
+            <details
+              key={item.q}
+              className="group overflow-hidden rounded-[18px] border-[2.5px] border-[#25283E] bg-white"
+              {...(i === 0 ? { open: true } : {})}
+            >
+              <summary className="font-baloo flex cursor-pointer list-none items-center justify-between gap-3 px-[1.375rem] py-[1.125rem] text-[16px] font-bold [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <ChevronDown
+                  size={18}
+                  className="flex-none text-[#A6690A] transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <p className="px-[1.375rem] pb-5 text-[14px] leading-[1.65] text-[#6B6F80]">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -519,38 +1017,38 @@ function Stat({ figure, label }: { figure: string; label: string }) {
 ----------------------------------------------------------------------------- */
 function CTAStrip() {
   return (
-    <section className="bg-[#1A73E8] text-white">
-      <div className="max-w-[1000px] mx-auto px-6 py-20 md:py-24 text-center">
-        <h2 className="font-bold text-[36px] md:text-[52px] leading-[1.1] tracking-[-0.02em]">
-          Run Your Center Calmer, Starting Tonight.
+    <section className="bg-[#D18109] px-6 py-20 text-center text-white md:py-24">
+      <div className="mx-auto max-w-[1000px]">
+        <h2 className="font-baloo text-[32px] font-extrabold leading-[1.15] tracking-tight md:text-[46px]">
+          Run your center calmer, starting tonight.
         </h2>
-        <p className="mt-5 text-[16px] md:text-[18px] text-white/85 max-w-[640px] mx-auto leading-[1.5]">
-          Set up your location, add your students, and welcome the first check-in — all in a
-          single evening. Cancel any time.
+        <p className="mx-auto mt-4 max-w-[640px] text-[16px] leading-[1.6] text-white/90 md:text-[18px]">
+          Set up your location, add your students, and welcome the first
+          check-in — all in a single evening. Cancel any time.
         </p>
-        <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href="/signup"
-            className="inline-flex items-center px-7 py-3 bg-white hover:bg-[#F1F3F4] text-[#1A73E8] text-[15px] font-medium rounded-[6px] shadow-[0_4px_12px_rgba(0,0,0,0.16)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.24)] hover:-translate-y-0.5 transition-all"
+            className="font-baloo inline-flex items-center rounded-full bg-white px-8 py-4 text-[16px] font-bold text-[#A6690A] shadow-[0_6px_0_0_rgba(0,0,0,0.18)] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_0_rgba(0,0,0,0.18)]"
           >
             Start free
           </Link>
           <Link
             href="/login"
-            className="inline-flex items-center px-7 py-3 border border-white/40 hover:border-white hover:bg-white/10 text-white text-[15px] font-medium rounded-[6px] transition-all"
+            className="font-baloo inline-flex items-center rounded-full border-[2.5px] border-white/55 px-8 py-4 text-[16px] font-bold text-white transition hover:border-white hover:bg-white/10"
           >
             Sign in
           </Link>
         </div>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-white/80">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] font-semibold text-white/90">
           <span className="inline-flex items-center gap-1.5">
-            <Check size={14} /> No credit card
+            <Check size={14} strokeWidth={3} /> No credit card
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Check size={14} /> Cancel anytime
+            <Check size={14} strokeWidth={3} /> Cancel anytime
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Check size={14} /> COPPA-aware
+            <Check size={14} strokeWidth={3} /> COPPA-aware
           </span>
         </div>
       </div>
@@ -563,19 +1061,20 @@ function CTAStrip() {
 ----------------------------------------------------------------------------- */
 function Footer() {
   return (
-    <footer className="bg-white border-t border-[#DADCE0]">
-      <div className="max-w-[1200px] mx-auto px-6 py-14">
-        <div className="grid md:grid-cols-3 gap-10">
+    <footer className="border-t-4 border-[#D18109] bg-[#25283E] text-white">
+      <div className="mx-auto max-w-[1160px] px-6 py-14">
+        <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <Glyph size={24} />
-              <span className="text-[16px] text-[#202124] font-medium tracking-tight">
+            <div className="mb-4 flex items-center gap-2.5">
+              <Glyph size={26} />
+              <span className="font-baloo text-[16px] font-extrabold">
                 ClassCadence
               </span>
             </div>
-            <p className="text-[13px] text-[#5F6368] leading-[1.6] max-w-xs">
-              The student-management platform for US supplemental learning centers. Daily
-              check-ins, automatic absence detection, parent email reminders.
+            <p className="max-w-xs text-[13px] leading-[1.65] text-white/70">
+              The student-management platform for US supplemental learning
+              centers. Daily check-ins, automatic absence detection, parent
+              email reminders.
             </p>
           </div>
           <FooterCol
@@ -592,7 +1091,7 @@ function Footer() {
             links={[["Contact", "mailto:hello@tryclasscadence.com"]]}
           />
         </div>
-        <div className="mt-14 pt-6 border-t border-[#DADCE0] text-[13px] text-[#80868B] flex flex-col md:flex-row justify-between items-center gap-3">
+        <div className="mt-[3.25rem] flex flex-col items-center justify-between gap-3 border-t border-dashed border-white/25 pt-[1.375rem] text-[13px] text-white/65 md:flex-row">
           <p>© {new Date().getFullYear()} ClassCadence. All rights reserved.</p>
           <p>Made for centers, by people who&apos;ve worked the front desk.</p>
         </div>
@@ -610,498 +1109,18 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h4 className="text-[13px] uppercase tracking-[0.08em] text-[#202124] font-bold mb-3">
+      <h4 className="font-baloo mb-3.5 text-[13px] font-bold text-[#D18109]">
         {title}
       </h4>
       <ul className="space-y-2.5">
         {links.map(([label, href]) => (
           <li key={label}>
-            <Link
-              href={href}
-              className="text-[14px] text-[#5F6368] hover:text-[#1A73E8] transition-colors"
-            >
+            <Link href={href} className="text-[14px] text-white hover:text-[#D18109]">
               {label}
             </Link>
           </li>
         ))}
       </ul>
     </div>
-  );
-}
-
-/* =============================================================================
-   MOCKUPS — preserved from the previous version, restyled flat & light
-============================================================================= */
-
-/* ---- Bell / notifications ---- */
-function BellMockup() {
-  return (
-    <div className="bg-white rounded-[12px] border border-[#DADCE0] overflow-hidden max-w-md ml-auto shadow-[0_4px_12px_-4px_rgba(60,64,67,0.12)]">
-      <div className="px-5 py-3 border-b border-[#DADCE0] flex items-center gap-2.5">
-        <div className="relative inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F9FA] text-[#5F6368]">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden
-          >
-            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-          </svg>
-          <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D93025] px-1 text-[9px] font-medium text-white ring-2 ring-white">
-            3
-          </span>
-        </div>
-        <p className="flex-1 text-[14px] font-medium text-[#202124]">Notifications</p>
-        <p className="text-[11px] text-[#80868B]">Just now</p>
-      </div>
-      <ul className="divide-y divide-[#DADCE0]">
-        <NotifRow
-          unread
-          title="Ella Johnson enrolled in Early Learning"
-          sub="Mon 4:00 PM"
-          time="2m ago"
-          tone="blue"
-        />
-        <NotifRow
-          unread
-          title="Hao Chen marked absent"
-          sub="Regular Class · 4:00 PM"
-          time="14m ago"
-          tone="red"
-        />
-        <NotifRow
-          unread
-          title="Make-up offer sent to Olivia"
-          sub="Fri 5:00 PM — awaiting response"
-          time="1h ago"
-          tone="yellow"
-        />
-        <NotifRow
-          title="3 sessions today"
-          sub="11 students expected"
-          time="9:00 AM"
-          tone="mute"
-        />
-      </ul>
-    </div>
-  );
-}
-
-function NotifRow({
-  unread,
-  title,
-  sub,
-  time,
-  tone,
-}: {
-  unread?: boolean;
-  title: string;
-  sub: string;
-  time: string;
-  tone: "blue" | "red" | "yellow" | "mute";
-}) {
-  const dotColor = {
-    blue: "#1A73E8",
-    red: "#D93025",
-    yellow: "#F9AB00",
-    mute: "#DADCE0",
-  }[tone];
-  return (
-    <li
-      className={`flex items-start gap-2.5 px-4 py-2.5 ${
-        unread ? "bg-[#E8F0FE]/40" : ""
-      }`}
-    >
-      <span
-        aria-hidden
-        className="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full"
-        style={{ backgroundColor: unread ? dotColor : "#DADCE0" }}
-      />
-      <div className="min-w-0 flex-1">
-        <p className="text-[13px] leading-snug text-[#202124]">{title}</p>
-        <p className="mt-0.5 text-[11px] text-[#5F6368]">{sub}</p>
-      </div>
-      <p className="text-[10px] uppercase tracking-wide text-[#80868B] shrink-0">
-        {time}
-      </p>
-    </li>
-  );
-}
-
-/* ---- Email mockup ---- */
-function EmailMockup() {
-  return (
-    <div className="bg-white rounded-[12px] border border-[#DADCE0] overflow-hidden max-w-md shadow-[0_4px_12px_-4px_rgba(60,64,67,0.12)]">
-      <div className="px-5 py-3 border-b border-[#DADCE0] flex items-center gap-3">
-        <Mail size={16} className="text-[#5F6368]" />
-        <p className="text-[12px] text-[#5F6368] flex-1">Inbox · Class reminder</p>
-        <p className="text-[11px] text-[#80868B]">8:00 AM</p>
-      </div>
-      <div className="px-5 py-5">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-9 h-9 rounded-[6px] bg-[#E8F0FE] flex items-center justify-center">
-            <Glyph size={20} />
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-[14px] font-medium text-[#202124]">
-              Spring Valley Learning Center
-            </p>
-            <p className="text-[11px] text-[#80868B] truncate">
-              noreply@svlearning.com → o.johnson@gmail.com
-            </p>
-          </div>
-        </div>
-        <p className="text-[16px] text-[#1A73E8] font-medium mb-1.5">
-          Reminder: Ella has class today
-        </p>
-        <p className="text-[14px] text-[#3C4043] leading-[1.6] mb-3">
-          Hi Olivia, just a reminder that <strong>Ella</strong> has class today.
-        </p>
-        <div className="rounded-[8px] border border-[#DADCE0] bg-[#F8F9FA] border-l-[3px] border-l-[#1A73E8] px-3 py-2.5">
-          <p className="text-[13px] text-[#202124]">
-            <strong>Monday, May 24</strong>{" "}
-            <span className="font-mono text-[#5F6368]">4:00 PM – 4:30 PM</span>
-          </p>
-          <p className="text-[11px] text-[#80868B] mt-0.5">Early Learning</p>
-        </div>
-        <p className="mt-3 text-[14px] text-[#3C4043]">See you there!</p>
-        <p className="mt-3 text-[12px] text-[#80868B]">
-          — Spring Valley Learning Center
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/* ---- Step mini-mockups ---- */
-function StepMockSchedule() {
-  return (
-    <div className="space-y-1.5">
-      <div className="text-[10px] uppercase tracking-[0.08em] text-[#80868B] font-medium mb-2">
-        Weekly schedule · EL Room
-      </div>
-      {[
-        ["Mon", "4:00 PM", true],
-        ["Tue", "4:00 PM", true],
-        ["Wed", "—", false],
-        ["Thu", "4:00 PM", true],
-        ["Fri", "4:00 PM", true],
-      ].map(([day, time, active]) => (
-        <div
-          key={day as string}
-          className={`flex items-center justify-between text-[12px] px-3 py-1.5 rounded-[6px] ${
-            active
-              ? "bg-[#E8F0FE] text-[#1A73E8]"
-              : "bg-white border border-[#DADCE0] text-[#80868B]"
-          }`}
-        >
-          <span className="font-medium">{day}</span>
-          <span className="font-mono">{time}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function StepMockImport() {
-  return (
-    <div className="space-y-2 text-[12px]">
-      <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-[6px] border border-[#DADCE0] bg-white">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#E6F4EA] text-[9px] font-medium text-[#1E8E3E]">
-            EJ
-          </span>
-          <span className="font-medium text-[#202124]">Ella Johnson</span>
-        </div>
-        <span className="text-[10px] uppercase tracking-wider text-[#80868B]">
-          4th grade
-        </span>
-      </div>
-      <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-[#E8F0FE] text-[#1A73E8]">
-        <Mail size={12} />
-        <span className="font-medium">Parent email</span>
-        <span className="ml-auto font-mono text-[10px]">o.johnson@…</span>
-      </div>
-      <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-white border border-[#DADCE0] text-[#3C4043]">
-        <Calendar size={12} className="text-[#1A73E8]" />
-        <span className="font-medium">Mon · 4:00 PM</span>
-        <span className="ml-auto text-[10px] text-[#1E8E3E] font-medium inline-flex items-center gap-1">
-          <Check size={10} /> Enrolled
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function StepMockReminder() {
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-white border border-[#DADCE0] text-[12px]">
-        <Calendar size={14} className="text-[#1A73E8]" />
-        <span className="text-[#3C4043]">Class reminder · 9:00 AM</span>
-        <span className="ml-auto inline-flex items-center gap-1 text-[10px] text-[#1E8E3E] font-medium">
-          <Check size={10} /> Sent
-        </span>
-      </div>
-      <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-white border border-[#DADCE0] text-[12px]">
-        <AlertCircle size={14} className="text-[#F9AB00]" />
-        <span className="text-[#3C4043]">Missed class · 5:32 PM</span>
-        <span className="ml-auto inline-flex items-center gap-1 text-[10px] text-[#1E8E3E] font-medium">
-          <Check size={10} /> Sent
-        </span>
-      </div>
-      <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-white border border-[#DADCE0] text-[12px]">
-        <MessageSquare size={14} className="text-[#F9AB00]" />
-        <span className="text-[#3C4043]">Make-up offer · 5:33 PM</span>
-        <span className="ml-auto inline-flex items-center gap-1 text-[10px] text-[#1E8E3E] font-medium">
-          <Check size={10} /> Sent
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/* =============================================================================
-   Product tour — real product screenshots, no synthetic chrome
-============================================================================= */
-function ProductTour() {
-  return (
-    <section className="bg-[#F8F9FA] border-y border-[#DADCE0]">
-      <div className="max-w-[1200px] mx-auto px-6 py-24 md:py-28">
-        <SectionHead
-          eyebrow="A Glimpse Inside"
-          title={<>Every Screen Built for the Front Desk.</>}
-          body="Dashboard for the tenant admin. Today screen for the front desk. Schedule and student records in between."
-        />
-
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-          <ScreenshotCard
-            src="/screenshots/home.png"
-            alt="ClassCadence tenant dashboard showing active students, sessions today, attendance ring, and weekly attendance bars"
-            title="Tenant Admin Dashboard"
-            body="KPI tiles, the 7-day attendance ring, weekly attendance bars, and one-click reminders — the overview the operator sees first thing in the morning."
-            tone="blue"
-          />
-          <ScreenshotCard
-            src="/screenshots/today.png"
-            alt="ClassCadence Today screen with student check-in rows grouped by class session"
-            title="The Today Screen"
-            body="Every student expected today, grouped by session. One tap to check in, one tap to check out, with a live timer per row."
-            tone="green"
-          />
-          <ScreenshotCard
-            src="/screenshots/schedule.png"
-            alt="ClassCadence weekly schedule grid with sessions blocked across Mon-Sun in the location's timezone"
-            title="Weekly Schedule"
-            body="Two-day weekly cadence rendered as a real grid. Color-coded per classroom. Multi-location ready, with each location keeping its own timezone."
-            tone="yellow"
-          />
-          <ScreenshotCard
-            src="/screenshots/student.png"
-            alt="ClassCadence student record showing parent contact info, enrollment slots, and status"
-            title="Student Record"
-            body="Parent contact info, enrollment slots, status, and notes — all on one tight page. Each student carries their own attendance and make-ups history."
-            tone="blue"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ScreenshotCard({
-  src,
-  alt,
-  title,
-  body,
-  tone,
-}: {
-  src: string;
-  alt: string;
-  title: string;
-  body: string;
-  tone: FeatureTone;
-}) {
-  const t = FEATURE_TONES[tone];
-  return (
-    <div className="group">
-      <div className="rounded-[16px] overflow-hidden bg-white border border-[#DADCE0] shadow-[0_8px_24px_-12px_rgba(60,64,67,0.20)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_24px_56px_-20px_rgba(60,64,67,0.32)]">
-        <Image
-          src={src}
-          alt={alt}
-          width={1920}
-          height={1080}
-          className="block w-full h-auto"
-        />
-      </div>
-      <div className="mt-4 flex items-center gap-2">
-        <span
-          aria-hidden
-          className="h-2 w-2 rounded-full"
-          style={{ backgroundColor: t.icon }}
-        />
-        <p className="text-[15px] font-bold text-[#202124]">{title}</p>
-      </div>
-      <p className="mt-1.5 ml-4 text-[14px] text-[#5F6368] leading-[1.55] max-w-[480px]">
-        {body}
-      </p>
-    </div>
-  );
-}
-
-/* =============================================================================
-   Reminder showcase
-============================================================================= */
-function ReminderShowcase() {
-  return (
-    <section className="bg-white">
-      <div className="max-w-[1200px] mx-auto px-6 py-24 md:py-28">
-        <SectionHead
-          eyebrow="Parent Reminders"
-          title={<>What Parents Actually Receive.</>}
-          body="Three email types fire automatically — branded as you, sent from your domain, opted out per student if they ask."
-        />
-
-        <div className="grid md:grid-cols-3 gap-5">
-          <ReminderTile title="Class Reminder" tone="blue">
-            <ReminderEmailReminder />
-          </ReminderTile>
-          <ReminderTile title="Absence Alert" tone="red">
-            <ReminderEmailAbsent />
-          </ReminderTile>
-          <ReminderTile title="Make-Up Offer" tone="yellow">
-            <ReminderEmailMakeup />
-          </ReminderTile>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ReminderTile({
-  title,
-  tone,
-  children,
-}: {
-  title: string;
-  tone: FeatureTone;
-  children: React.ReactNode;
-}) {
-  const t = FEATURE_TONES[tone];
-  return (
-    <div>
-      <div className="rounded-[12px] border border-[#DADCE0] bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-[0_4px_12px_-4px_rgba(60,64,67,0.10)] hover:shadow-[0_16px_36px_-12px_rgba(60,64,67,0.25)]">
-        {children}
-      </div>
-      <div className="mt-3 flex items-center gap-2">
-        <span
-          aria-hidden
-          className="h-2 w-2 rounded-full"
-          style={{ backgroundColor: t.icon }}
-        />
-        <p className="text-[14px] font-bold text-[#202124]">{title}</p>
-      </div>
-    </div>
-  );
-}
-
-function MiniEmailHeader({ subject }: { subject: string }) {
-  return (
-    <>
-      <div className="px-4 py-2 border-b border-[#DADCE0] flex items-center gap-2 bg-[#F8F9FA]">
-        <Mail size={13} className="text-[#5F6368]" />
-        <p className="text-[10px] text-[#5F6368]">Inbox</p>
-        <p className="text-[9px] text-[#80868B] ml-auto">9:00 AM</p>
-      </div>
-      <div className="px-4 pt-3 pb-2 flex items-center gap-2">
-        <Glyph size={26} />
-        <div className="flex-1 min-w-0">
-          <p className="text-[11px] font-medium text-[#202124]">Spring Valley LC</p>
-          <p className="text-[9px] text-[#80868B] truncate">
-            noreply@svlearning.com
-          </p>
-        </div>
-      </div>
-      <p className="px-4 text-[13px] text-[#1A73E8] font-medium leading-tight">
-        {subject}
-      </p>
-    </>
-  );
-}
-
-function ReminderEmailReminder() {
-  return (
-    <>
-      <MiniEmailHeader subject="Reminder: Ella has class today" />
-      <div className="px-4 pt-2 pb-4">
-        <p className="text-[11px] text-[#3C4043] leading-relaxed mb-2">
-          Hi Olivia, just a reminder that <strong>Ella</strong> has class today.
-        </p>
-        <div
-          className="rounded-[6px] bg-[#F8F9FA] px-2.5 py-2 text-[11px]"
-          style={{ borderLeft: "2px solid #1A73E8" }}
-        >
-          <p className="font-medium text-[#202124]">Mon, May 24</p>
-          <p className="font-mono text-[#5F6368] text-[10px]">4:00 PM – 4:30 PM</p>
-          <p className="text-[9px] text-[#80868B] mt-0.5">Early Learning</p>
-        </div>
-        <p className="mt-2 text-[10px] text-[#80868B]">— Spring Valley LC</p>
-      </div>
-    </>
-  );
-}
-
-function ReminderEmailAbsent() {
-  return (
-    <>
-      <MiniEmailHeader subject="Ella missed Early Learning today" />
-      <div className="px-4 pt-2 pb-4">
-        <p className="text-[11px] text-[#3C4043] leading-relaxed mb-2">
-          Hi Olivia, <strong>Ella</strong> was marked absent from today&apos;s class:
-        </p>
-        <div
-          className="rounded-[6px] bg-[#FCE8E6] px-2.5 py-2 text-[11px]"
-          style={{ borderLeft: "2px solid #D93025" }}
-        >
-          <p className="font-medium text-[#202124]">Mon, May 24</p>
-          <p className="font-mono text-[#5F6368] text-[10px]">4:00 PM</p>
-          <p className="text-[9px] text-[#80868B] mt-0.5">Early Learning</p>
-        </div>
-        <p className="mt-2 text-[10px] text-[#3C4043]">
-          Reply or call us to schedule a make-up.
-        </p>
-      </div>
-    </>
-  );
-}
-
-function ReminderEmailMakeup() {
-  return (
-    <>
-      <MiniEmailHeader subject="Make-up class offered for Ella" />
-      <div className="px-4 pt-2 pb-4">
-        <p className="text-[11px] text-[#3C4043] leading-relaxed mb-2">
-          We&apos;d like to offer <strong>Ella</strong> a make-up class:
-        </p>
-        <div
-          className="rounded-[6px] bg-[#FEF7E0] px-2.5 py-2 text-[11px]"
-          style={{ borderLeft: "2px solid #F9AB00" }}
-        >
-          <p className="font-medium text-[#202124]">Fri, May 28</p>
-          <p className="font-mono text-[#5F6368] text-[10px]">5:00 PM – 5:30 PM</p>
-        </div>
-        <button
-          className="mt-2.5 w-full px-3 py-1.5 rounded-[6px] text-[10px] font-medium text-white bg-[#1A73E8] hover:bg-[#1666D2] transition-colors"
-        >
-          Accept or decline →
-        </button>
-      </div>
-    </>
   );
 }

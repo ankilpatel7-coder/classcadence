@@ -62,6 +62,23 @@ h1 {
   font-family: var(--font-display), Georgia, serif;
 }
 
+/* Landing page only — see app/page.tsx */
+.font-baloo {
+  font-family: var(--font-baloo), ui-sans-serif, system-ui, sans-serif;
+}
+.font-chalk {
+  font-family: var(--font-chalk), cursive;
+}
+
+@keyframes lp-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.7); }
+}
+@keyframes lp-settle {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Tabular numerals for attendance counts and times */
 .tnum {
   font-feature-settings: "tnum";
