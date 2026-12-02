@@ -37,19 +37,14 @@ export default function SignupPage() {
       />
 
       <header className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-        <Link href="/" className="inline-flex items-center gap-2.5">
+        <Link href="/" className="inline-flex items-center">
           <Image
-            src="/logo.svg"
-            alt=""
-            width={32}
+            src="/logo.png"
+            alt="ClassCadence"
+            width={55}
             height={32}
             priority
-            className="rounded-md"
-            style={{ filter: "drop-shadow(0 0 16px rgba(43,201,138,0.50))" }}
           />
-          <span className="font-wordmark text-xl text-white font-semibold tracking-tight">
-            ClassCadence
-          </span>
         </Link>
         <Link
           href="/"

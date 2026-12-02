@@ -28,7 +28,7 @@ export default async function ChangePasswordPage() {
         </Link>
 
         <div className="mt-6 flex items-center gap-2">
-          <Logo size={28} showWordmark={false} />
+          <Logo size={24} />
           <h1 className="text-2xl font-semibold text-ink">Change password</h1>
         </div>
         <p className="mt-1 text-sm text-muted">

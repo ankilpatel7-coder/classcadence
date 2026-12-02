@@ -45,15 +45,19 @@ export default function HomePage() {
 /* -----------------------------------------------------------------------------
    Logo
 ----------------------------------------------------------------------------- */
+// The logo file is the full lockup (mark + "ClassCadence" + "Learning
+// System") baked into one image — rendered at its native aspect ratio
+// rather than paired with separately-coded wordmark text.
+const LOGO_ASPECT = 1831 / 1076;
+
 function Glyph({ size = 28 }: { size?: number }) {
   return (
     <Image
-      src="/logo.svg"
-      alt=""
-      width={size}
+      src="/logo.png"
+      alt="ClassCadence"
+      width={Math.round(size * LOGO_ASPECT)}
       height={size}
       priority
-      className="rounded"
     />
   );
 }
@@ -65,11 +69,8 @@ function Nav() {
   return (
     <header className="sticky top-0 z-30 border-b-[3px] border-[#25283E] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1160px] items-center justify-between px-6 py-3.5">
-        <div className="flex items-center gap-2.5">
-          <Glyph size={30} />
-          <span className="font-baloo text-[18px] font-extrabold tracking-tight">
-            ClassCadence
-          </span>
+        <div className="flex items-center">
+          <Glyph size={34} />
         </div>
         <nav className="hidden items-center gap-7 font-baloo text-[15px] font-semibold md:flex">
           <Link href="#features" className="hover:text-[#D18109]">
@@ -1065,11 +1066,10 @@ function Footer() {
       <div className="mx-auto max-w-[1160px] px-6 py-14">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <div className="mb-4 flex items-center gap-2.5">
-              <Glyph size={26} />
-              <span className="font-baloo text-[16px] font-extrabold">
-                ClassCadence
-              </span>
+            {/* The logo's navy wordmark has too little contrast directly on
+                this navy footer, so it gets a light backing chip here only. */}
+            <div className="mb-4 inline-flex items-center rounded-[10px] bg-white px-2.5 py-1.5">
+              <Glyph size={22} />
             </div>
             <p className="max-w-xs text-[13px] leading-[1.65] text-white/70">
               The student-management platform for US supplemental learning
